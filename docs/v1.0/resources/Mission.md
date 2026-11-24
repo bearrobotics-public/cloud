@@ -3,6 +3,8 @@
 This API enables users to control robot behavior—from simple navigation
 tasks to complex, conditional workflows.
 
+--8<-- "snippets/json-field-naming-note.md"
+
 ------------
 ## CreateMission 
 Send a robot on a mission of specified type. 

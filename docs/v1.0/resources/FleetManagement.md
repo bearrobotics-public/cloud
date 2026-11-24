@@ -1,5 +1,7 @@
 Utilities for managing multiple robots within an account or workspace.
 
+--8<-- "snippets/json-field-naming-note.md"
+
 ## ListRobotIDs 
 Retrieves a list of robot IDs the user has access to, filtered by optional criteria. <br />
 The list includes all known robots, regardless of their current connection state. <br />

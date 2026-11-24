@@ -5,6 +5,8 @@ maintaining a long-lived streaming connection. Once a subscription is created,
 Bear sends an HTTP `POST` to the configured HTTPS endpoint each time an event
 matching the subscription's type and filter occurs on any of the selected robots.
 
+--8<-- "snippets/json-field-naming-note.md"
+
 -----------
 
 ## CreateWebhook

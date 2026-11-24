@@ -1,5 +1,7 @@
 Retrieve data about a robot's operating environment, including [maps](../../concepts/location.md#maps), floors, [annotations](../../concepts/location.md#annotation), and navigable [destinations](../../concepts/location.md#destination).
 
+--8<-- "snippets/json-field-naming-note.md"
+
 ------------
 ## GetCurrentMap 
 Retrieves the current map used by the robot. <br />

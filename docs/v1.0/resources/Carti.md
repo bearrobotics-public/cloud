@@ -1,5 +1,7 @@
 These endpoints and their message types are only available for the **Carti** robot family. Attempting to run a **Carti** commands on a non **Carti** robot will result in an INVALID_ARGUMENT error.
 
+--8<-- "snippets/json-field-naming-note.md"
+
 ------------
 ## CreateMission 
 Use the shared `CreateMission` endpoint to send missions for Carti robots. Carti-specific missions must be sent using the appropriate request message format. <br/>
