@@ -59,6 +59,7 @@ nav:
   - Guides:
       - Authentication: guides/authentication.md
       - Errors and Troubleshooting: guides/errors.md
+      - Request and Response Conventions: guides/request-response.md
   - Cloud API Reference:
       - v1.3:
           - gRPC API:

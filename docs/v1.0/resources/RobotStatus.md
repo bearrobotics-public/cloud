@@ -1,5 +1,7 @@
 These are streaming endpoints that provide real-time updates on robot health, including battery levels, charging state, and connectivity.
 
+--8<-- "snippets/json-field-naming-note.md"
+
 ## SubscribeBatteryStatus
 Streaming mode: [`event`](../../index.md#event-based)
 

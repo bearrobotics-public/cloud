@@ -2,6 +2,8 @@
 
 System-level operations and information for robots.
 
+--8<-- "snippets/json-field-naming-note.md"
+
 -----------
 ## GetRobotSystemInfo
 

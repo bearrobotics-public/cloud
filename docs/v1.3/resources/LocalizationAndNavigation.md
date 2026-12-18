@@ -1,5 +1,7 @@
 Provides controls and subscriptions related to a robot’s position within its environment, including localization and pose tracking.
 
+--8<-- "snippets/json-field-naming-note.md"
+
 -----------
 ## LocalizeRobot 
 Localizes the robot to a known pose or destination.
@@ -12,12 +14,12 @@ to track localization progress. <br />
 The ID of the robot that the localization command is sent to.
 
 ##### goal `Goal` `required`
-[Goal](../../concepts/mission.md#goals) represents a target destination or pose for the robot to localize to.
+[Goal](../../concepts/mission.md#goals) represents a target destination or pose for the robot to localize to. Set exactly one of `destination_id` or `pose`.
 
-| Field  | Message Type | Description |
+| Field (*oneof*) | Message Type | Description |
 |------------|-------------| ---|
 |[destination_id](LocationsAndMaps.md#destination) | `string` | Unique identifier for the destination.|
-|[Pose](../../concepts/localization.md)| [`Pose`](#pose) | Pose of the robot on the map.|
+|[pose](../../concepts/localization.md)| [`Pose`](#pose) | Pose of the robot on the map.|
 
 ##### Pose
 
