@@ -67,8 +67,9 @@ namespace BearRoboticsCloudAPI.Unary
 
         private bool IsRetryableError(StatusCode statusCode)
         {
+            // DeadlineExceeded is left out: the robot may have accepted the mission, and
+            // sending it again would add a second one. Check SubscribeMissionStatus first.
             return statusCode == StatusCode.Unavailable ||
-                   statusCode == StatusCode.DeadlineExceeded ||
                    statusCode == StatusCode.ResourceExhausted ||
                    statusCode == StatusCode.Aborted ||
                    statusCode == StatusCode.Internal;

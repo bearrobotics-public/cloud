@@ -10,7 +10,7 @@ def retry_on_disconnect(
     credentials: grpc.CallCredentials,
     max_retries=5,
     backoff=5.0,
-    allowed_statuses=(StatusCode.UNAVAILABLE, StatusCode.INTERNAL, StatusCode.DEADLINE_EXCEEDED, StatusCode.UNAUTHENTICATED),
+    allowed_statuses=(StatusCode.UNAVAILABLE, StatusCode.INTERNAL, StatusCode.UNAUTHENTICATED),
 ):
     """
     Retry the given function `fn` on gRPC disconnection errors.
@@ -20,7 +20,8 @@ def retry_on_disconnect(
     :param credentials: gRPC credentials
     :param max_retries: Max retry attempts
     :param backoff: Backoff in seconds
-    :param allowed_statuses: gRPC StatusCodes to retry on
+    :param allowed_statuses: gRPC StatusCodes to retry on. DEADLINE_EXCEEDED is left out:
+        the robot may have accepted the mission, and sending it again would add a second one
     """
     for attempt in range(1, max_retries + 1):
         try:
@@ -35,5 +36,7 @@ def retry_on_disconnect(
                 time.sleep(backoff)
             else:
                 print(f"[Abort] gRPC error {code.name}: {e.details()}")
+                if code == StatusCode.DEADLINE_EXCEEDED:
+                    print("[Abort] The robot may still have accepted it. Check SubscribeMissionStatus before sending it again.")
                 raise
     raise RuntimeError("Exceeded max retries")

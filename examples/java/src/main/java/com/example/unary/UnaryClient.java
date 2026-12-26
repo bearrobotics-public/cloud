@@ -20,11 +20,12 @@ import java.util.logging.Logger;
 public class UnaryClient<TRequest, TResponse> {
     private static final Logger logger = Logger.getLogger(UnaryClient.class.getName());
 
-    // Set of status codes that should trigger a retry
+    // Set of status codes that should trigger a retry.
+    // DEADLINE_EXCEEDED is left out: the robot may have accepted the mission, and
+    // sending it again would add a second one. Check SubscribeMissionStatus first.
     private static final Set<Status.Code> RETRYABLE_STATUS_CODES = EnumSet.of(
         Status.Code.UNAVAILABLE,        // Server is temporarily unavailable
         Status.Code.INTERNAL,           // Server encountered an internal error
-        Status.Code.DEADLINE_EXCEEDED,  // Request deadline exceeded
         Status.Code.UNAUTHENTICATED     // Authentication failure - handled separately
     );
 

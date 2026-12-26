@@ -92,7 +92,7 @@ The ID of the mission created.
 |`FAILED_PRECONDITION`   |  The robot is already executing another mission. `CreateMission` is only valid if there is no running mission on the target robot, with its state in one of the [terminal states](#state-enum), i.e., Cancelled, Succeeded, Failed, Default |
 |`INVALID_ARGUMENT`    |   The client supplied a request with invalid format. This covers sending empty requests, invalid goals, goals that do not match mission type, and other format errors. Client should update their usage to have correctly formatted requests with valid goals for the missions as defined in documentation. |
 |`INTERNAL`    |   The request failed to execute due to internal error in mission system. Client should retry creating the mission.
-|`DEADLINE_EXCEEDED`    |  The request was accepted but timed out waiting for the robot to confirm. Client should retry creating the mission. |
+|`DEADLINE_EXCEEDED`    |  The robot did not confirm in time. The mission may still have been accepted: check [`SubscribeMissionStatus`](#subscribemissionstatus) before sending it again. |
 
 -----------
 ## CreateMissionBatch
@@ -161,7 +161,7 @@ The IDs of the missions created, in the same order as the request.
 |`FAILED_PRECONDITION`   |  Another mission is running or queued, or the robot is unable to start a mission. `CreateMissionBatch` is only valid if there is no running or queued mission on the target robot. |
 |`INVALID_ARGUMENT`    |   The client supplied a request with invalid format. This covers empty requests, an empty `missions` list, invalid goals, goals that do not match mission type, and other format errors. Since the call is atomic, a single invalid mission causes the entire batch to be rejected. |
 |`INTERNAL`    |   The request failed to execute due to internal error in mission system. Client should retry creating the batch.
-|`DEADLINE_EXCEEDED`    |  The request was accepted but timed out waiting for the robot to confirm. Client should retry creating the batch. |
+|`DEADLINE_EXCEEDED`    |  The robot did not confirm in time. The missions may still have been accepted: check [`SubscribeMissionStatus`](#subscribemissionstatus) before sending them again. |
 
 -----------
 ## CreateMissionWorkflow
@@ -255,7 +255,7 @@ The IDs of the missions created for this workflow.
 | `PERMISSION_DENIED` | Attempting to create a workflow for a `robot_id` you don't own. |
 | `NOT_FOUND` | The specified robot ID does not exist or is not accessible. |
 | `INTERNAL`    | The request failed to execute due to internal error in mission system. Client should retry creating the workflow. |
-| `DEADLINE_EXCEEDED` | The request was accepted but timed out waiting for the robot to confirm. Client should retry creating the workflow. |
+| `DEADLINE_EXCEEDED` | The robot did not confirm in time. The missions may still have been accepted: check [`SubscribeMissionStatus`](#subscribemissionstatus) before sending them again. |
 
 -----------
 ## AppendMission 
@@ -273,7 +273,7 @@ Missions are executed in the order they are appended.
 |`FAILED_PRECONDITION`   |  There is no mission in the mission queue. Client should first create the initial mission, and only use Append for queuing additional missions. |
 |`INVALID_ARGUMENT`    |   The client supplied a request with invalid format. This covers sending empty requests, invalid goals, goals that do not match mission type, and other format errors. Client should update their usage to have correctly formatted requests with valid goals for the missions as defined in documentation. |
 |`INTERNAL`    |   The request failed to execute due to internal error in mission system. Client should retry appending the mission. |
-|`DEADLINE_EXCEEDED`    |  The request was accepted but timed out waiting for the robot to confirm. Client should retry appending the mission. |
+|`DEADLINE_EXCEEDED`    |  The robot did not confirm in time. The mission may still have been accepted: check [`SubscribeMissionStatus`](#subscribemissionstatus) before sending it again. |
 
 -----------
 ## AppendMissionBatch
@@ -340,7 +340,7 @@ The IDs of the missions appended, in the same order as the request.
 |`FAILED_PRECONDITION`   |  There is no mission in the mission queue. Client should first create the initial mission, and only use Append (or AppendBatch) for queuing additional missions. |
 |`INVALID_ARGUMENT`    |   The client supplied a request with invalid format. This covers empty requests, an empty `missions` list, invalid goals, goals that do not match mission type, and other format errors. Since the call is atomic, a single invalid mission causes the entire batch to be rejected. |
 |`INTERNAL`    |   The request failed to execute due to internal error in mission system. Client should retry appending the batch. |
-|`DEADLINE_EXCEEDED`    |  The request was accepted but timed out waiting for the robot to confirm. Client should retry appending the batch. |
+|`DEADLINE_EXCEEDED`    |  The robot did not confirm in time. The missions may still have been accepted: check [`SubscribeMissionStatus`](#subscribemissionstatus) before sending them again. |
 
 -----------
 ## ChargeRobot
@@ -378,7 +378,7 @@ The ID of the mission created. Since this command is a special type of mission, 
 |------------|-------------|
 |`FAILED_PRECONDITION`   |  The robot is already executing a mission. The current mission must be canceled before issuing this command. |
 |`INTERNAL`    |   The request failed to execute due to internal error in mission system. Client should retry creating the mission.
-|`DEADLINE_EXCEEDED`    |  The request was accepted but timed out waiting for the robot to confirm. Client should retry creating the mission. |
+|`DEADLINE_EXCEEDED`    |  The robot did not confirm in time. The mission may still have been accepted: check [`SubscribeMissionStatus`](#subscribemissionstatus) before sending it again. |
 
 -----------
 ## ClearMissionStatus
